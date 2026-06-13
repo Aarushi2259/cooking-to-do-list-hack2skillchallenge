@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="QuickBite — Simple daily meal planner for budget-conscious cooks. Get breakfast, lunch & dinner plans with grocery lists and budget tips." />
+  <title>QuickBite — Simple Meals, Smart Budget</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header__logo">🍳 QuickBite</div>
+    <p class="header__tagline">Simple meals, smart budget. Plan your day in seconds.</p>
+  </header>
+
+  <main class="container">
+
+    <!-- INPUT FORM -->
+    <section class="card" id="inputForm">
+      <div class="card__title"><span class="icon">📝</span> Plan Your Day</div>
+      <form id="planForm" class="form-grid">
+
+        <div class="form-group">
+          <label for="numPeople">Number of People</label>
+          <input type="number" id="numPeople" min="1" max="10" value="2" required />
+        </div>
+
+        <div class="form-group">
+          <label for="budget">Daily Budget (₹)</label>
+          <input type="number" id="budget" min="50" max="2000" value="200" step="10" required />
+        </div>
+
+        <div class="form-group">
+          <label for="diet">Dietary Preference</label>
+          <select id="diet">
+            <option value="none">No Restriction</option>
+            <option value="veg">Vegetarian</option>
+            <option value="vegan">Vegan</option>
+            <option value="jain">Jain</option>
+            <option value="no-onion-garlic">No Onion-Garlic</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Cooking Time Per Meal</label>
+          <div class="time-pills" id="timePills">
+            <button type="button" class="time-pill" data-time="15">15 min</button>
+            <button type="button" class="time-pill active" data-time="30">30 min</button>
+            <button type="button" class="time-pill" data-time="45">45 min</button>
+            <button type="button" class="time-pill" data-time="60">60 min</button>
+          </div>
+        </div>
+
+        <div class="form-group full">
+          <label for="pantry">Ingredients You Already Have at Home</label>
+          <textarea id="pantry" placeholder="Example: rice, oil, salt, onion, turmeric (separate with commas)"></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit" id="submitBtn">🍽️ Plan My Day</button>
+      </form>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results">
+
+      <!-- Action bar -->
+      <div class="section-header">
+        <h2>🗓️ Your Day's Plan</h2>
+        <button class="btn-regen" id="regenBtn">🔄 New Plan</button>
+      </div>
+
+      <!-- Meal Plans -->
+      <div id="mealPlans"></div>
+
+      <!-- Grocery List -->
+      <div class="card" id="groceryCard">
+        <div class="card__title"><span class="icon">🛒</span> Grocery List (Only What You Need to Buy)</div>
+        <div id="groceryList"></div>
+      </div>
+
+      <!-- Budget Summary -->
+      <div class="card" id="budgetCard">
+        <div class="card__title"><span class="icon">💰</span> Budget Summary</div>
+        <div id="budgetSummary"></div>
+        <div class="budget-toggle">
+          <div class="toggle-switch" id="budgetToggle" role="switch" aria-checked="false" tabindex="0"></div>
+          <span class="toggle-label">Budget Mode — swap expensive items for cheaper ones</span>
+        </div>
+        <div id="budgetSwaps"></div>
+      </div>
+
+      <!-- Substitution Table -->
+      <div class="card" id="subsCard">
+        <div class="card__title"><span class="icon">🔄</span> Substitution Guide</div>
+        <p style="font-size:0.85rem; color:var(--text-dim); margin-bottom:14px;">If you can't find an ingredient, use one of these instead:</p>
+        <div style="overflow-x:auto;">
+          <table class="sub-table" id="subTable">
+            <thead>
+              <tr><th>Ingredient</th><th>Substitute 1</th><th>Substitute 2</th></tr>
+            </thead>
+            <tbody id="subTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Print Button -->
+      <div style="text-align:center; margin: 20px 0;">
+        <button class="btn-regen" onclick="window.print()">🖨️ Print Grocery List & Plan</button>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="disclaimer">
+    ⚠️ Prices are rough estimates based on Indian metro averages. Actual prices vary by city and store.<br/>
+    QuickBite helps you plan — always double-check quantities for your household!
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
